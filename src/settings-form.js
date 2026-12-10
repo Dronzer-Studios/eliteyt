@@ -13,6 +13,8 @@ const EYT_GROUPS = [
   ['AI & low-effort filter', [['aiFilter', 'Flag AI-generated videos'], ['lowEffort', 'Flag low-effort videos (clickbait, hashtag spam, TTS stories)'],
     ['slopHide', 'Hide flagged videos instead of blurring them'], ['slopStrict', 'Strict: flag on fewer signals (more false positives)'],
     ['slopAllow', 'Never flag these channels'], ['slopBlock', 'Always block these channels']]],
+  ['More or less of a channel', [['tuneButton', '± button on video cards: show more or less of a channel for a while'],
+    ['chanTune', 'Active now']]],
   ['Clean UI', [['hideShorts', 'Hide Shorts'], ['hideComments', 'Hide comments'],
     ['hideRelated', 'Hide recommendations'], ['hideEndCards', 'Hide end-screen cards'], ['hideChat', 'Hide live chat']]],
   ['SponsorBlock', [['sponsorBlock', 'Enable SponsorBlock (markers on the progress bar)'], ['sbSponsor', 'Skip sponsors'],
@@ -27,6 +29,36 @@ const EYT_GROUPS = [
 ];
 
 const EYT_LISTS = ['exempt', 'slopAllow', 'slopBlock']; // one-channel-per-line settings
+// chanTune: channels shown more or less until a time (set on YouTube); listed with the time left and a ✕
+function eytTuneList(list, set) {
+  const now = Date.now();
+  let live = (Array.isArray(list) ? list : []).filter((e) => e && e.name && e.until > now);
+  const left = (ms) => (ms < 3600e3 ? `${Math.max(1, Math.round(ms / 60e3))} min` : ms < 2 * 864e5 ? `${Math.round(ms / 3600e3)} h` : `${Math.round(ms / 864e5)} days`);
+  const box = document.createElement('div');
+  box.className = 'tune-list';
+  if (!live.length) {
+    const p = document.createElement('p');
+    p.className = 'tune-empty';
+    p.textContent = 'Nothing yet. Use the ± button on a video, or the Tweaks tab beside a video.';
+    box.append(p);
+  }
+  for (const e of live) {
+    const row = document.createElement('div');
+    row.className = 'tune-row';
+    const name = document.createElement('span');
+    name.textContent = e.name;
+    const what = document.createElement('small');
+    what.textContent = `${e.mode === 'more' ? 'More' : 'Less'} · ${left(e.until - now)} left`;
+    const x = document.createElement('button');
+    Object.assign(x, { type: 'button', textContent: '✕', title: `Back to normal for ${e.name}` });
+    x.setAttribute('aria-label', `Back to normal for ${e.name}`);
+    // the form isn't rebuilt while it has focus, so drop the row here (and keep `live` current for the next ✕)
+    x.onclick = () => { live = live.filter((y) => y !== e); set({ chanTune: live }); row.remove(); };
+    row.append(name, what, x);
+    box.append(row);
+  }
+  return box;
+}
 function eytBuildForm(form, s, skip = []) {
   const set = (patch) => chrome.storage.sync.set(patch);
   form.textContent = '';
@@ -39,7 +71,13 @@ function eytBuildForm(form, s, skip = []) {
     sec.append(h);
     for (const [raw, text, min, max, step] of visible) {
       const label = document.createElement('label');
-      if (EYT_LISTS.includes(raw)) {
+      if (raw === 'chanTune') {
+        const div = document.createElement('div');
+        div.className = 'stack';
+        div.append(text, eytTuneList(s.chanTune, set));
+        sec.append(div);
+        continue;
+      } else if (EYT_LISTS.includes(raw)) {
         label.className = 'stack';
         const ta = document.createElement('textarea');
         Object.assign(ta, { rows: 3, placeholder: 'One channel name per line', value: (s[raw] || []).join('\n') });
