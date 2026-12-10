@@ -48,12 +48,12 @@ const page = (data) => `<html><body><script>var ytInitialData = ${JSON.stringify
   await p.click('#c1 .eyt-tune-menu button[data-mode=less][data-span=week]');
   await p.waitForTimeout(600);
   ok(JSON.stringify(await hidden()) === '[1,4]', 'less: both Beta Builds cards hidden: ' + (await hidden()).join(','));
-  ok(/Showing less of Beta Builds for 1 week/.test(await p.textContent('.eyt-toast')), 'toast says what changed and for how long');
+  ok(/Showing less of Beta Builds for 1 week/.test(await p.textContent('.eyt-tune-toast')), 'toast says what changed and for how long');
   let t = await stored();
   const week = t[0] && t[0].until - Date.now();
   ok(t.length === 1 && t[0].name === 'Beta Builds' && t[0].mode === 'less' && t[0].url === '/@betabuilds' && week > 6.9 * 864e5 && week <= 7 * 864e5,
     'saved: name, mode, channel url and an end time a week away');
-  await p.click('.eyt-toast button');
+  await p.click('.eyt-tune-toast button');
   await p.waitForTimeout(800);
   ok((await hidden()).length === 0 && (await stored()).length === 0, 'Undo brings the cards back and clears the entry');
 

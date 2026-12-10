@@ -52,8 +52,8 @@
   }
 
   function toast(text, undo) {
-    document.querySelector('.eyt-toast')?.remove();
-    const t = h('div', { class: 'eyt-toast', role: 'status' }, h('span', {}, text),
+    document.querySelector('.eyt-tune-toast')?.remove();
+    const t = h('div', { class: 'eyt-tune-toast', role: 'status' }, h('span', {}, text),
       undo && h('button', { type: 'button', onclick: () => { t.remove(); undo(); } }, 'Undo'));
     document.body.append(t);
     setTimeout(() => t.remove(), 6000);

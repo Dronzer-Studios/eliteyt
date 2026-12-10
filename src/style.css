@@ -467,7 +467,7 @@ ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > .eyt-more,
   background: rgba(255, 255, 255, .14); color: #fff; }
 .eyt-tune-menu button:hover, .eyt-tune-menu button:focus-visible { background: rgba(255, 255, 255, .26); }
 .eyt-tune-menu .eyt-tune-reset { justify-self: start; background: #fff; color: #0f0f0f; }
-.eyt-toast { position: fixed; left: 24px; bottom: 24px; z-index: 2300; display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 8px;
+.eyt-tune-toast { position: fixed; left: 24px; bottom: 24px; z-index: 2300; display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 8px;
   font: 14px Roboto, Arial, sans-serif; color: #fff; background: #202020; box-shadow: 0 4px 24px rgba(0, 0, 0, .35); }
-.eyt-toast button { border: 0; background: none; color: #3ea6ff; font: 500 14px Roboto, Arial, sans-serif; cursor: pointer; padding: 0; }
+.eyt-tune-toast button { border: 0; background: none; color: #3ea6ff; font: 500 14px Roboto, Arial, sans-serif; cursor: pointer; padding: 0; }
 .eyt-tw-tune-label { flex: 0 0 40px; align-self: center; }
