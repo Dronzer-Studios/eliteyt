@@ -361,3 +361,11 @@ body.dragging .list { outline-color: color-mix(in oklch, var(--yt-sub) 45%, tran
 #main.inline-row > .block { grid-column: 1 / -1; }
 #main.inline-row > .block[data-id="channel"] { grid-column: 1; }
 #main.inline-row > .block[data-id="actions"] { grid-column: 3; }
+.settings div.stack { display: grid; gap: 6px; padding: 4px 0; }
+.tune-list { display: grid; gap: 4px; }
+.tune-empty { margin: 0; color: var(--muted); font-size: 12px; }
+.tune-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tune-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tune-row small { color: var(--muted); white-space: nowrap; }
+.tune-row button { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 2px 4px; border-radius: var(--r-sm); }
+.tune-row button:hover { color: inherit; background: var(--sunk); }

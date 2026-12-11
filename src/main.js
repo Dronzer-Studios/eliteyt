@@ -291,6 +291,22 @@
     if (s.pauseBlur === false && s.pauseTitle === false) hidePause();
     applyClasses(); renderTweaks();
   };
+  // show more / less of the channel playing, for a while (channels.js keeps the list and does the work)
+  const TUNE_SPANS = [['day', '1 day'], ['week', '1 week'], ['month', '1 month'], ['quarter', '3 months']];
+  const tuneSec = (c) => {
+    if (!c) return '';
+    const cur = (Array.isArray(s.chanTune) ? s.chanTune : []).find((e) => e?.until > Date.now() && (e.mode === 'more' || e.mode === 'less')
+      && String(e.name).trim().toLowerCase() === c.trim().toLowerCase());
+    const cid = player()?.getPlayerResponse?.()?.videoDetails?.channelId;
+    const send = (mode, span) => document.dispatchEvent(new CustomEvent('eliteyt:chantune', { detail: JSON.stringify({
+      name: c, mode, span, url: cid ? `/channel/${cid}` : '', vid: player()?.getVideoData?.().video_id || '' }) }));
+    const days = cur && Math.max(1, Math.round((cur.until - Date.now()) / 864e5));
+    return h('div', { class: 'eyt-tw-sec eyt-tw-tune' },
+      row('This channel in your feeds', cur ? h('button', { type: 'button', class: 'eyt-chip', onclick: () => send('', '') }, 'Back to normal') : null),
+      h('p', { class: 'eyt-tw-hint' }, cur ? `Showing ${cur.mode} of ${c} for about ${days} day${days > 1 ? 's' : ''} more.` : `Show more or less of ${c} for a while.`),
+      ['more', 'less'].map((mode) => h('div', { class: 'eyt-chips' }, h('span', { class: 'eyt-tw-hint eyt-tw-tune-label' }, mode === 'more' ? 'More' : 'Less'),
+        TUNE_SPANS.map(([span, label]) => h('button', { type: 'button', class: 'eyt-chip', 'data-mode': mode, 'data-span': span, onclick: () => send(mode, span) }, label)))));
+  };
   function renderTweaks() {
     const c = channel();
     const kind = isExempt() ? 'never changed' : s.musicSeparate && isMusic() ? 'music speed' : 'normal speed';
@@ -340,6 +356,7 @@
           : h('span', { class: 'eyt-tw-hint' }, 'No channels yet')),
         h('form', { class: 'eyt-tw-add', onsubmit: (e) => { e.preventDefault(); addName(addInput.value); } },
           addInput, h('button', { type: 'submit', class: 'eyt-tw-btn' }, 'Add'))),
+      tuneSec(c),
       h('div', { class: 'eyt-tw-sec' }, row('Volume boost', voVal), voIn,
         (() => {
           const items = audioItems();

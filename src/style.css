@@ -445,3 +445,29 @@ html.eyt-channel-ordered ytd-browse[page-subtype="channels"] :is(ytd-item-sectio
   font: 500 12px/1.4 Roboto, Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: auto;
   background: rgba(0, 0, 0, .72); color: #cfe9d4; }
 .eyt-cid.hit { background: #c62828; color: #fff; }
+
+/* ===== More / less of a channel (± button on a card, channels.js) ===== */
+.eyt-less { display: none !important; }
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > .eyt-more,
+#related :is(#items, #contents) > .eyt-more { order: -1; }
+.eyt-tune { position: absolute; right: 4px; bottom: 4px; z-index: 4; min-width: 26px; height: 26px; padding: 0 8px; border: 0; border-radius: 13px;
+  font: 500 12px/26px Roboto, Arial, sans-serif; cursor: pointer; opacity: 0; transition: opacity .15s;
+  background: rgba(0, 0, 0, .72); color: #fff; }
+:hover > .eyt-tune, .eyt-tune:focus-visible, .eyt-tune:not([data-mode=""]) { opacity: 1; }
+.eyt-tune[data-mode="more"] { background: #065fd4; }
+.eyt-slop > .eyt-tune { display: none; }
+@media (hover: none) { .eyt-tune { opacity: 1; } }
+.eyt-tune-menu { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 7; display: grid; gap: 8px; padding: 12px; border-radius: 12px;
+  font: 13px/1.4 Roboto, Arial, sans-serif; color: #fff; background: rgba(15, 15, 15, .94); box-shadow: 0 4px 24px rgba(0, 0, 0, .4); }
+.eyt-tune-menu b { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eyt-tune-menu small { color: rgba(255, 255, 255, .7); font-size: 12px; }
+.eyt-tune-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.eyt-tune-row span { flex: 0 0 72px; color: rgba(255, 255, 255, .82); }
+.eyt-tune-menu button { border: 0; border-radius: 14px; height: 28px; padding: 0 10px; cursor: pointer; font: 500 12px Roboto, Arial, sans-serif;
+  background: rgba(255, 255, 255, .14); color: #fff; }
+.eyt-tune-menu button:hover, .eyt-tune-menu button:focus-visible { background: rgba(255, 255, 255, .26); }
+.eyt-tune-menu .eyt-tune-reset { justify-self: start; background: #fff; color: #0f0f0f; }
+.eyt-tune-toast { position: fixed; left: 24px; bottom: 24px; z-index: 2300; display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 8px;
+  font: 14px Roboto, Arial, sans-serif; color: #fff; background: #202020; box-shadow: 0 4px 24px rgba(0, 0, 0, .35); }
+.eyt-tune-toast button { border: 0; background: none; color: #3ea6ff; font: 500 14px Roboto, Arial, sans-serif; cursor: pointer; padding: 0; }
+.eyt-tw-tune-label { flex: 0 0 40px; align-self: center; }

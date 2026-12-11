@@ -260,8 +260,19 @@
         ...resume(v), onRemove: (e) => { e.preventDefault(); e.stopPropagation(); writeHist(readHist().filter((x) => x.id !== v.id)); dismiss(v.id); render(true); }
       })));
       if (sub.length) parts.subs = shelf('From your subscriptions', sub.map((v) => card(v, { badge: v.badge, meta: v.meta })));
+      // channels you asked to see more of (± button, channels.js): a shelf of each one's newest uploads, up to three,
+      // after your own sections. Not a studio section: they come and go as the entries expire.
+      const CHAN_URL = /^\/(@[^/?#\s]+|channel\/UC[\w-]+|c\/[^/?#\s]+|user\/[^/?#\s]+)$/;
+      const boosted = (Array.isArray(s.chanTune) ? s.chanTune : []).filter((e) => e?.mode === 'more' && e.until > Date.now() && e.name).slice(0, 3);
+      const more = (await Promise.all(boosted.map(async (e) => {
+        const url = CHAN_URL.test(e.url || '') ? e.url : e.vid ? (await chanOf({ id: e.vid }))?.url : '';
+        if (!CHAN_URL.test(url || '')) return null;
+        // a channel's own /videos page has no channel row: `ch` holds the views there (as on the carousel)
+        const vids = await feed(`${url}/videos`, 12);
+        return vids.length ? shelf(`More from ${e.name}`, vids.map((v) => card({ ...v, ch: e.name }, { badge: v.badge, meta: [v.ch, v.meta].filter(Boolean).join(' · ') }))) : null;
+      }))).filter(Boolean);
       // sections in the order the layout studio saved; hidden ones are left out
-      const shown = L.shown.filter((id) => id !== 'recommended').map((id) => parts[id]).filter(Boolean);
+      const shown = [...L.shown.filter((id) => id !== 'recommended').map((id) => parts[id]).filter(Boolean), ...more];
       if (on('recommended') && shown.length) shown.push(h('h2', { class: 'eyt-rec-head' }, 'Recommended for you'));
 
       const box = old || h('div', { class: 'eyt-shelves' });

@@ -12,6 +12,7 @@
 - **Content ID warning:** hover a video to see whether YouTube lists Content ID-matched music in it (song, artist, licensors) before you click, so streamers can steer clear of claims.
 - **Ad blocker:** EliteYT's own, YouTube only. It strips ads from YouTube's data before the player sees them (video ads, feed, sidebar and search ads, promo banners), hides any ad slot that still renders, and if an ad plays anyway, mutes it, runs it at 16× and presses Skip.
 - **AI & low-effort filter:** flags videos the creator disclosed as altered or synthetic, videos that label themselves AI-made ("AI generated", #aivideo, "made with Sora"), and low-effort formats (TTS reddit stories, clickbait templates, hashtag and emoji spam). Flagged cards are blurred with the reason and a **Show** button (or hidden), and a flagged video gets a cover with **Watch anyway** / **Always allow channel**. It's heuristic and runs entirely in the browser: reviews and news *about* AI aren't flagged, a strict mode catches more, and channels can be allow- or block-listed.
+- **More or less of a channel, for a while:** the **±** button on a video card (or the **Tweaks** tab beside a video) shows more or less of that channel for 1 day, 1 week, 1 month or 3 months. Less hides its videos; more puts them first in the home grid and the recommendations and adds a shelf of its newest uploads to the home page. It goes back to normal on its own; the Settings panel lists what's active, with the time left. Like the AI filter, it works in the page: YouTube's own recommendations don't change.
 - **Built in:** SponsorBlock (skips + progress-bar markers), DeArrow (community titles and thumbnails), Return YouTube Dislike.
 - **Speed:** `[` `]` `\` keys, speed remembered per channel, separate speed for music, a never-change list.
 - **Battery saver (unplugged):** ≥2.5× plays at 480p, ≥1.75× at 720p, 60 fps streams skipped, ambient mode off.
@@ -99,6 +100,7 @@ Switch profiles in the studio, from the toolbar button's right-click menu, in th
 | `options.html`, `options.js`, `studio/` | page | the Layout Studio |
 | `src/adblock.js` | main | ad blocker: prunes ads from player/feed JSON, skips ads that still play |
 | `src/slop.js` | main | AI-generated / low-effort video filter (feed cards + watch page) |
+| `src/channels.js` | main | more / less of a channel for a while: ± button on cards, hides or puts first, expires on its own |
 | `docs/` | — | GitHub Pages site and teaser video |
 
 SponsorBlock and DeArrow are queried by a 4-character SHA-256 prefix of the video ID; Return YouTube Dislike needs the full ID.
